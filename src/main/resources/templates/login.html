@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Please sign in</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Please sign in</h2>
+        <div th:if="${message}" class="error-message" th:text="${message}"></div>
+        
+        <form th:action="@{/login/check}" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" name="username" type="text" placeholder="admin@gmail.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+            
+            <div class="checkbox-group">
+                <input id="remember" name="remember-me" type="checkbox">
+                <label for="remember">Remember me?</label>
+            </div>
+            
+            <button type="submit" class="btn-submit">Sign in</button>
+        </form>
+    </div>
+</body>
+</html>

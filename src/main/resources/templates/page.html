@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Spring Security Lab</title>
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 60px;
+background:white;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#5a4bff;
+}
+
+/* MENU */
+
+nav a{
+text-decoration:none;
+margin-left:25px;
+font-weight:600;
+color:#444;
+position:relative;
+transition:0.3s;
+}
+
+nav a::after{
+content:"";
+position:absolute;
+width:0;
+height:2px;
+background:#5a4bff;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#5a4bff;
+}
+
+nav a:hover::after{
+width:100%;
+}
+
+/* CONTENT */
+
+.main{
+width:900px;
+margin:80px auto;
+background:white;
+padding:40px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+h1{
+margin-bottom:20px;
+color:#333;
+}
+
+h1 span{
+color:#5a4bff;
+}
+
+/* USER INFO */
+
+.user-box{
+margin-top:30px;
+padding:20px;
+background:#f5f7ff;
+border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">LAB</div>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/poly/url0}">URL0</a>
+        <a th:href="@{/poly/url1}">URL1</a>
+        <a th:href="@{/poly/url2}">URL2</a>
+        <a th:href="@{/poly/url3}">URL3</a>
+        <a th:href="@{/poly/url4}">URL4</a>
+    </nav>
+</header>
+
+<div class="main">
+    <h1>Page: <span th:text="${message}"></span></h1>
+
+    <div class="user-box" th:replace="~{user-info}"></div>
+</div>
+
+</body>
+</html>
